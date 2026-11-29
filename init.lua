@@ -888,6 +888,13 @@ if nixCats('ai') then
 				end )
 			end
 
+			local ctaddr
+			if vim.env.HOSTNAME == "BrianNixLaptop" then
+				ctaddr = "http://localhost:11435"
+			else
+				ctaddr = "http://localhost:11434"
+			end
+
 			-- cursortab
 			require('cursortab').setup {
 				enabled = true,
@@ -898,7 +905,7 @@ if nixCats('ai') then
 				},
 				provider = {
 					type = "sweep",
-					url = "http://localhost:11435",
+					url = ctaddr,
 					model = "SweepEdit",
 				},
 				behavior = {
