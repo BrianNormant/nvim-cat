@@ -372,6 +372,7 @@ if nixCats("repl") then
 			local iron = require("iron.core")
 			local view = require("iron.view")
 			local common = require("iron.fts.common")
+			local cr = "\13" -- carriage return for formatting
 			iron.setup {
 				config = {
 					scratch_repl = true,
@@ -389,17 +390,19 @@ if nixCats("repl") then
 							env = {PYTHON_BASIC_REPL = "1"}
 						},
 						idris2 = {
-							command = {"rlwrap", "pack", "repl" },
+							-- command = {"rlwrap", "pack", "repl" },
+							command = { "rlwrap", "idris2" },
 							format = function (lines)
 								local result = {}
-								for line in lines do
+								for _, line in ipairs(lines) do
 									if line:match("^import") then
 										table.insert(result, ":" .. line)
 									elseif line:match("^module") then
-										-- no-op
+										table.insert(result, "-- " .. line)
 									else
 										table.insert(result, ":let " .. line)
 									end
+									table.insert(result, cr)
 								end
 								return result
 							end
