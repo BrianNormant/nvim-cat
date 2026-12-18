@@ -388,6 +388,22 @@ if nixCats("repl") then
 							block_dividers = { "# %%", "#%%" },
 							env = {PYTHON_BASIC_REPL = "1"}
 						},
+						idris = {
+							command = {"rlwrap", "pack", "repl" },
+							format = function (lines)
+								local result = {}
+								for line in lines do
+									if line:match("^import") then
+										table.insert(result, ":" .. line)
+									elseif line:match("^module") then
+										-- no-op
+									else
+										table.insert(result, ":let " .. line)
+									end
+								end
+								return result
+							end
+						}
 					},
 					repl_open_cmd = view.split("40%")
 				},
