@@ -367,7 +367,7 @@ end
 if nixCats("repl") then
 	require("lze").load {{
 		'iron.nvim',
-		filetype = { "racket", "idris", "zsh", "sh", "python", "lua" },
+		filetype = { "racket", "idris", "zsh", "sh", "python", "lua", "idris2" },
 		after = function()
 			local iron = require("iron.core")
 			local view = require("iron.view")
@@ -388,7 +388,7 @@ if nixCats("repl") then
 							block_dividers = { "# %%", "#%%" },
 							env = {PYTHON_BASIC_REPL = "1"}
 						},
-						idris = {
+						idris2 = {
 							command = {"rlwrap", "pack", "repl" },
 							format = function (lines)
 								local result = {}
